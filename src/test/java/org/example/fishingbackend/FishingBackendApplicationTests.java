@@ -10,6 +10,8 @@ class FishingBackendApplicationTests {
 
     @Test
     void contextLoads() {
+        // Verifies that the Spring application context loads successfully
+        // An exception will be thrown if the context fails to load
     }
 
 }

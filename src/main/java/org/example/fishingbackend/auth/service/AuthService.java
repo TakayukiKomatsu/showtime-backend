@@ -16,7 +16,6 @@ import org.example.fishingbackend.role.entity.RoleEntity;
 import org.example.fishingbackend.role.repository.RoleRepository;
 import org.example.fishingbackend.user.entity.UserEntity;
 import org.example.fishingbackend.user.repository.UserRepository;
-import org.example.fishingbackend.user.service.UserService;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -32,7 +31,6 @@ import java.util.stream.Collectors;
 @Transactional
 public class AuthService {
 
-    private final UserService userService;
     private final UserRepository userRepository;
     private final OrganizationService organizationService;
     private final RoleRepository roleRepository;
@@ -41,11 +39,10 @@ public class AuthService {
     private final JwtService jwtService;
     private final PasswordEncoder passwordEncoder;
 
-    public AuthService(UserService userService, UserRepository userRepository,
-                       OrganizationService organizationService, RoleRepository roleRepository,
-                       PermissionRepository permissionRepository, RefreshTokenRepository refreshTokenRepository,
-                       JwtService jwtService, PasswordEncoder passwordEncoder) {
-        this.userService = userService;
+    public AuthService(UserRepository userRepository, OrganizationService organizationService,
+                       RoleRepository roleRepository, PermissionRepository permissionRepository,
+                       RefreshTokenRepository refreshTokenRepository, JwtService jwtService,
+                       PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.organizationService = organizationService;
         this.roleRepository = roleRepository;
