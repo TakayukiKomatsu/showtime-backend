@@ -1,5 +1,6 @@
 package org.example.fishingbackend.user.service;
 
+import org.example.fishingbackend.role.entity.RoleEntity;
 import org.example.fishingbackend.user.dto.UserResponse;
 import org.example.fishingbackend.user.entity.UserEntity;
 import org.springframework.stereotype.Component;
@@ -12,7 +13,7 @@ public class UserMapper {
 
     public UserResponse toResponse(UserEntity entity) {
         Set<String> roleNames = entity.getRoles().stream()
-                .map(role -> role.getName())
+                .map(RoleEntity::getName)
                 .collect(Collectors.toSet());
 
         return new UserResponse(

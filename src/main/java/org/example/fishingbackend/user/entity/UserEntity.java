@@ -55,7 +55,6 @@ public class UserEntity {
         this.email = email;
         this.password = password;
         this.organization = organization;
-        this.active = true;
     }
 
     @PrePersist

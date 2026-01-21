@@ -33,7 +33,6 @@ public class OrganizationEntity {
     public OrganizationEntity(String name, String slug) {
         this.name = name;
         this.slug = slug;
-        this.active = true;
     }
 
     @PrePersist

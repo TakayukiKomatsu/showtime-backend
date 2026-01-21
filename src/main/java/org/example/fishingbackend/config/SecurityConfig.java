@@ -49,7 +49,7 @@ public class SecurityConfig {
                         // H2 Console (dev only)
                         .requestMatchers("/h2-console/**").permitAll()
                         // Actuator
-                        .requestMatchers("/actuator/health", "/actuator/info").permitAll()
+                        .requestMatchers("/actuator/health", "/actuator/health/**", "/actuator/info").permitAll()
                         // Organization public endpoints
                         .requestMatchers(HttpMethod.POST, "/api/organizations").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/organizations/{id}", "/api/organizations/slug/{slug}").permitAll()
